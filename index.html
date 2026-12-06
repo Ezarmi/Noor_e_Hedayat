@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور هدایت | پایگاه معارف قرآن و اهل بیت (ع)</title>
+  <meta name="description" content="نور هدایت؛ پرتوی از معارف قرآن کریم، احادیث اهل بیت (ع)، مقالات دینی و رویدادهای مذهبی." />
+  <meta name="theme-color" content="#0d5c4a" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ هدر ═══════════ -->
+  <header class="header" id="header">
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <span class="topbar__date" id="todayDate">—</span>
+        <div class="topbar__actions">
+          <span class="topbar__tag">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+          <button class="icon-btn" id="themeToggle" aria-label="تغییر حالت روشن/تاریک" title="حالت نمایش">
+            <span class="icon-btn__sun">☀</span>
+            <span class="icon-btn__moon">☾</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="container nav__inner">
+        <a href="#" class="logo" aria-label="نور هدایت">
+          <span class="logo__mark">☪</span>
+          <span class="logo__text">
+            <strong>نور هدایت</strong>
+            <small>پرتوی از معارف اسلامی</small>
+          </span>
+        </a>
+
+        <ul class="nav__menu" id="navMenu">
+          <li><a href="#home" class="active">خانه</a></li>
+          <li><a href="#verse">آیه امروز</a></li>
+          <li><a href="#pillars">ارکان اسلام</a></li>
+          <li><a href="#hadith">احادیث</a></li>
+          <li><a href="#articles">مقالات</a></li>
+          <li><a href="#events">رویدادها</a></li>
+          <li><a href="#gallery">گالری</a></li>
+          <li><a href="#contact">تماس</a></li>
+        </ul>
+
+        <a href="#donate" class="btn btn--gold nav__cta">حمایت مالی</a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="منو" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- نوار اوقات شرعی -->
+    <div class="prayer-bar">
+      <div class="container prayer-bar__inner">
+        <div class="prayer-bar__city">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+          <strong>تهران</strong>
+        </div>
+        <ul class="prayer-list" id="prayerList">
+          <li><span>اذان صبح</span><strong>—</strong></li>
+          <li><span>طلوع آفتاب</span><strong>—</strong></li>
+          <li><span>اذان ظهر</span><strong>—</strong></li>
+          <li><span>غروب آفتاب</span><strong>—</strong></li>
+          <li><span>اذان مغرب</span><strong>—</strong></li>
+          <li><span>نیمه‌شب شرعی</span><strong>—</strong></li>
+        </ul>
+        <div class="prayer-bar__next">
+          <small>تا اذان بعدی</small>
+          <strong id="nextPrayerCountdown">—</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════ هیرو ═══════════ -->
+    <section class="hero" id="home">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__bismillah">﷽</p>
+        <h1 class="hero__title">نور هدایت</h1>
+        <p class="hero__subtitle">
+          پرتوی از معارف قرآن کریم و سیره‌ی اهل بیت (علیهم‌السلام)؛
+          گامی کوچک در مسیر معرفت، معنویت و سبک زندگی اسلامی.
+        </p>
+        <div class="hero__actions">
+          <a href="#articles" class="btn btn--primary">مطالعه مقالات</a>
+          <a href="#verse" class="btn btn--ghost">آیه امروز</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><strong data-count="1400">۰</strong><span>مقاله</span></div>
+          <div class="stat"><strong data-count="320">۰</strong><span>حدیث</span></div>
+          <div class="stat"><strong data-count="85">۰</strong><span>رویداد</span></div>
+          <div class="stat"><strong data-count="250000">۰</strong><span>بازدید</span></div>
+        </div>
+      </div>
+      <svg class="hero__skyline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,160 L0,120 L60,120 L60,80 Q60,60 90,50 Q90,30 100,10 Q110,30 110,50 Q140,60 140,80 L140,120 L200,120 L200,90 L220,90 L220,40 L240,40 L240,90 L260,90 L260,120 L340,120 Q340,80 380,70 Q380,40 420,20 Q460,40 460,70 Q500,80 500,120 L580,120 L580,80 L600,80 L600,30 L620,30 L620,80 L640,80 L640,120 L740,120 Q740,70 790,55 Q790,20 840,0 Q890,20 890,55 Q940,70 940,120 L1040,120 L1040,90 L1060,90 L1060,40 L1080,40 L1080,90 L1100,90 L1100,120 L1200,120 Q1200,80 1240,70 Q1240,40 1280,20 Q1320,40 1320,70 Q1360,80 1360,120 L1440,120 L1440,160 Z"/>
+      </svg>
+    </section>
+
+    <!-- ═══════════ آیه امروز ═══════════ -->
+    <section class="section verse" id="verse">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">آیه امروز</span>
+          <h2>نورِ کلام الهی</h2>
+          <p>هر روز با یک آیه از قرآن کریم، دل را جلا دهیم.</p>
+        </div>
+
+        <div class="verse-card reveal">
+          <div class="verse-card__deco" aria-hidden="true">۞</div>
+          <p class="verse-card__arabic" id="verseArabic">—</p>
+          <p class="verse-card__translation" id="verseTranslation">—</p>
+          <div class="verse-card__footer">
+            <span class="verse-card__ref" id="verseRef">—</span>
+            <button class="btn btn--small btn--ghost" id="copyVerse">کپی آیه</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ ارکان اسلام ═══════════ -->
+    <section class="section pillars" id="pillars">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">ارکان دین</span>
+          <h2>پنج رکن اسلام</h2>
+          <p>پایه‌های استوار بندگی، از شهادتین تا حج.</p>
+        </div>
+
+        <div class="pillars__grid">
+          <article class="pillar reveal">
+            <div class="pillar__num">۱</div>
+            <h3>شهادتین</h3>
+            <p>اقرار به یگانگی خداوند و رسالت حضرت محمد (ص).</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__num">۲</div>
+            <h3>نماز</h3>
+            <p>پیوند روزانه بنده با معبود؛ ستون دین.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__num">۳</div>
+            <h3>روزه</h3>
+            <p>تمرین تقوا و پرهیز از هواهای نفسانی.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__num">۴</div>
+            <h3>زکات</h3>
+            <p>پاکسازی مال و یاری نیازمندان.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__num">۵</div>
+            <h3>حج</h3>
+            <p>سفری معنوی به خانه خدا برای توانمندان.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ احادیث ═══════════ -->
+    <section class="section hadith" id="hadith">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">از سیره معصومین</span>
+          <h2>احادیث برگزیده</h2>
+          <p>گنجینه‌ای از سخنان نورانی اهل بیت (ع).</p>
+        </div>
+
+        <div class="hadith-slider reveal">
+          <div class="hadith-slider__track" id="hadithTrack"></div>
+          <div class="hadith-slider__dots" id="hadithDots"></div>
+          <div class="hadith-slider__controls">
+            <button class="icon-btn" id="hadithPrev" aria-label="حدیث قبلی">‹</button>
+            <button class="icon-btn" id="hadithNext" aria-label="حدیث بعدی">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ مقالات ═══════════ -->
+    <section class="section articles" id="articles">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">کتابخانه</span>
+          <h2>مقالات و یادداشت‌ها</h2>
+          <p>مطالبی برای اندیشه، ایمان و سبک زندگی.</p>
+        </div>
+
+        <div class="filters reveal" id="articleFilters">
+          <button class="filter active" data-cat="all">همه</button>
+          <button class="filter" data-cat="quran">قرآن</button>
+          <button class="filter" data-cat="ethics">اخلاق</button>
+          <button class="filter" data-cat="history">تاریخ</button>
+          <button class="filter" data-cat="family">خانواده</button>
+        </div>
+
+        <div class="articles__grid" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ رویدادها ═══════════ -->
+    <section class="section events" id="events">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">تقویم</span>
+          <h2>رویدادهای پیش‌رو</h2>
+          <p>مناسبت‌ها و برنامه‌های مذهبی ماه‌های آینده.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__item reveal">
+            <div class="timeline__date"><span>۱۵</span><small>رمضان</small></div>
+            <div class="timeline__body">
+              <h3>ولادت امام حسن مجتبی (ع)</h3>
+              <p>مراسم جشن و سخنرانی با حضور اندیشمندان و مداحان اهل بیت.</p>
+              <span class="tag">مسجد جامع</span>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date"><span>۲۱</span><small>رمضان</small></div>
+            <div class="timeline__body">
+              <h3>شب‌های قدر</h3>
+              <p>احیای شب قدر، قرائت دعای جوشن کبیر و مراسم سوگواری.</p>
+              <span class="tag">حرم مطهر</span>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date"><span>۱</span><small>شوال</small></div>
+            <div class="timeline__body">
+              <h3>عید سعید فطر</h3>
+              <p>نماز عید، پرداخت زکات فطره و دیدار مؤمنان.</p>
+              <span class="tag">مصلی شهر</span>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__date"><span>۱۰</span><small>ذی‌الحجه</small></div>
+            <div class="timeline__body">
+              <h3>عید سعید قربان</h3>
+              <p>برگزاری نماز عید و قربانی و توزیع نذورات میان نیازمندان.</p>
+              <span class="tag">حسینیه مرکزی</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ گالری ═══════════ -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">تصویر و هنر</span>
+          <h2>گالری معنوی</h2>
+          <p>نقشی از نور، خط و معماری اسلامی.</p>
+        </div>
+
+        <div class="gallery__grid">
+          <figure class="g-item g-item--1 reveal"><span>اللّٰه</span></figure>
+          <figure class="g-item g-item--2 reveal"><span>محمّد ﷺ</span></figure>
+          <figure class="g-item g-item--3 reveal"><span>علی (ع)</span></figure>
+          <figure class="g-item g-item--4 reveal"><span>قرآن</span></figure>
+          <figure class="g-item g-item--5 reveal"><span>مسجد</span></figure>
+          <figure class="g-item g-item--6 reveal"><span>نور</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ حمایت مالی ═══════════ -->
+    <section class="section donate" id="donate">
+      <div class="container donate__inner">
+        <div class="donate__text reveal">
+          <span class="eyebrow">همراهی</span>
+          <h2>در گسترش نور سهیم شوید</h2>
+          <p>
+            هر کمک کوچک شما، چراغی است که مسیر معرفت را برای دیگری روشن می‌کند.
+            حمایت شما صرف تولید محتوا، برگزاری رویدادها و پشتیبانی از خانواده‌های نیازمند می‌شود.
+          </p>
+          <div class="donate__progress">
+            <div class="donate__progress-head">
+              <span>کمپین «مهر رمضان»</span>
+              <strong>۶۲٪</strong>
+            </div>
+            <div class="bar"><i style="width:62%"></i></div>
+            <small>۶۲۰٬۰۰۰٬۰۰۰ ریال از ۱٬۰۰۰٬۰۰۰٬۰۰۰ ریال</small>
+          </div>
+        </div>
+
+        <form class="donate__form reveal" onsubmit="event.preventDefault(); alert('از همراهی شما سپاسگزاریم 🌿');">
+          <h3>مبلغ کمک</h3>
+          <div class="amounts">
+            <label><input type="radio" name="amount" value="500000" /><span>۵۰۰٬۰۰۰ ریال</span></label>
+            <label><input type="radio" name="amount" value="1000000" checked /><span>۱٬۰۰۰٬۰۰۰ ریال</span></label>
+            <label><input type="radio" name="amount" value="2000000" /><span>۲٬۰۰۰٬۰۰۰ ریال</span></label>
+          </div>
+          <label class="field">
+            <span>نام و نام خانوادگی</span>
+            <input type="text" placeholder="مثلاً: علی محمدی" required />
+          </label>
+          <label class="field">
+            <span>شماره تماس</span>
+            <input type="tel" placeholder="۰۹۱۲..." required />
+          </label>
+          <button class="btn btn--gold btn--block" type="submit">پرداخت و حمایت</button>
+          <p class="donate__note">درگاه پرداخت نمونه است؛ برای اتصال واقعی به وب‌سرویس نیاز دارید.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ═══════════ خبرنامه ═══════════ -->
+    <section class="section newsletter" id="contact">
+      <div class="container newsletter__inner reveal">
+        <div>
+          <h2>با ما در جریان باشید</h2>
+          <p>آیه، حدیث و مقالات تازه را در ایمیل خود دریافت کنید.</p>
+        </div>
+        <form class="newsletter__form" onsubmit="event.preventDefault(); this.reset(); this.querySelector('.newsletter__msg').textContent='ثبت شد، سپاسگزاریم 🌿';">
+          <input type="email" placeholder="ایمیل شما" required />
+          <button class="btn btn--primary" type="submit">عضویت</button>
+          <span class="newsletter__msg"></span>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════ فوتر ═══════════ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <a href="#" class="logo logo--footer">
+          <span class="logo__mark">☪</span>
+          <span class="logo__text"><strong>نور هدایت</strong><small>پرتوی از معارف اسلامی</small></span>
+        </a>
+        <p>پایگاهی برای نشر معارف قرآن کریم و سیره اهل بیت (علیهم‌السلام).</p>
+      </div>
+      <div class="footer__col">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="#verse">آیه امروز</a></li>
+          <li><a href="#hadith">احادیث</a></li>
+          <li><a href="#articles">مقالات</a></li>
+          <li><a href="#events">رویدادها</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>پیوندها</h4>
+        <ul>
+          <li><a href="#pillars">ارکان اسلام</a></li>
+          <li><a href="#gallery">گالری</a></li>
+          <li><a href="#donate">حمایت مالی</a></li>
+          <li><a href="#contact">خبرنامه</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>تماس</h4>
+        <ul class="footer__contact">
+          <li>📍 تهران، خیابان ...</li>
+          <li>✉ info@noor-hedayat.example</li>
+          <li>☎ ۰۲۱-۱۲۳۴۵۶۷۸</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span>© <span id="year"></span> نور هدایت — همه حقوق محفوظ است.</span>
+        <span>ساخته‌شده با ❤ برای مسیر نور</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="بازگشت به بالا">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
