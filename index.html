@@ -45,7 +45,7 @@
           <li><a href="#articles">مقالات</a></li>
           <li><a href="#events">رویدادها</a></li>
           <li><a href="#gallery">گالری</a></li>
-          <li><a href="#contact">تماس</a></li>
+          <li><a href="#donate">حمایت</a></li>
         </ul>
 
         <a href="#donate" class="btn btn--gold nav__cta">حمایت مالی</a>
@@ -56,12 +56,13 @@
       </div>
     </nav>
 
-    <!-- نوار اوقات شرعی -->
+    <!-- نوار اوقات شرعی (محاسبه‌ی محلی) -->
     <div class="prayer-bar">
       <div class="container prayer-bar__inner">
         <div class="prayer-bar__city">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
           <strong>تهران</strong>
+          <small style="opacity:.6;font-weight:400">(تقریبی)</small>
         </div>
         <ul class="prayer-list" id="prayerList">
           <li><span>اذان صبح</span><strong>—</strong></li>
@@ -123,6 +124,7 @@
           <div class="verse-card__footer">
             <span class="verse-card__ref" id="verseRef">—</span>
             <button class="btn btn--small btn--ghost" id="copyVerse">کپی آیه</button>
+            <button class="btn btn--small btn--gold" id="shareVerse">اشتراک‌گذاری</button>
           </div>
         </div>
       </div>
@@ -138,31 +140,11 @@
         </div>
 
         <div class="pillars__grid">
-          <article class="pillar reveal">
-            <div class="pillar__num">۱</div>
-            <h3>شهادتین</h3>
-            <p>اقرار به یگانگی خداوند و رسالت حضرت محمد (ص).</p>
-          </article>
-          <article class="pillar reveal">
-            <div class="pillar__num">۲</div>
-            <h3>نماز</h3>
-            <p>پیوند روزانه بنده با معبود؛ ستون دین.</p>
-          </article>
-          <article class="pillar reveal">
-            <div class="pillar__num">۳</div>
-            <h3>روزه</h3>
-            <p>تمرین تقوا و پرهیز از هواهای نفسانی.</p>
-          </article>
-          <article class="pillar reveal">
-            <div class="pillar__num">۴</div>
-            <h3>زکات</h3>
-            <p>پاکسازی مال و یاری نیازمندان.</p>
-          </article>
-          <article class="pillar reveal">
-            <div class="pillar__num">۵</div>
-            <h3>حج</h3>
-            <p>سفری معنوی به خانه خدا برای توانمندان.</p>
-          </article>
+          <article class="pillar reveal"><div class="pillar__num">۱</div><h3>شهادتین</h3><p>اقرار به یگانگی خداوند و رسالت حضرت محمد (ص).</p></article>
+          <article class="pillar reveal"><div class="pillar__num">۲</div><h3>نماز</h3><p>پیوند روزانه بنده با معبود؛ ستون دین.</p></article>
+          <article class="pillar reveal"><div class="pillar__num">۳</div><h3>روزه</h3><p>تمرین تقوا و پرهیز از هواهای نفسانی.</p></article>
+          <article class="pillar reveal"><div class="pillar__num">۴</div><h3>زکات</h3><p>پاکسازی مال و یاری نیازمندان.</p></article>
+          <article class="pillar reveal"><div class="pillar__num">۵</div><h3>حج</h3><p>سفری معنوی به خانه خدا برای توانمندان.</p></article>
         </div>
       </div>
     </section>
@@ -181,6 +163,7 @@
           <div class="hadith-slider__dots" id="hadithDots"></div>
           <div class="hadith-slider__controls">
             <button class="icon-btn" id="hadithPrev" aria-label="حدیث قبلی">‹</button>
+            <button class="btn btn--small btn--ghost" id="copyHadith">کپی حدیث</button>
             <button class="icon-btn" id="hadithNext" aria-label="حدیث بعدی">›</button>
           </div>
         </div>
@@ -193,7 +176,7 @@
         <div class="section__head reveal">
           <span class="eyebrow">کتابخانه</span>
           <h2>مقالات و یادداشت‌ها</h2>
-          <p>مطالبی برای اندیشه، ایمان و سبک زندگی.</p>
+          <p>روی هر مقاله کلیک کنید تا متن کامل را بخوانید.</p>
         </div>
 
         <div class="filters reveal" id="articleFilters">
@@ -260,73 +243,55 @@
         <div class="section__head reveal">
           <span class="eyebrow">تصویر و هنر</span>
           <h2>گالری معنوی</h2>
-          <p>نقشی از نور، خط و معماری اسلامی.</p>
+          <p>روی هر نقش کلیک کنید تا بزرگ‌تر ببینید.</p>
         </div>
 
-        <div class="gallery__grid">
-          <figure class="g-item g-item--1 reveal"><span>اللّٰه</span></figure>
-          <figure class="g-item g-item--2 reveal"><span>محمّد ﷺ</span></figure>
-          <figure class="g-item g-item--3 reveal"><span>علی (ع)</span></figure>
-          <figure class="g-item g-item--4 reveal"><span>قرآن</span></figure>
-          <figure class="g-item g-item--5 reveal"><span>مسجد</span></figure>
-          <figure class="g-item g-item--6 reveal"><span>نور</span></figure>
+        <div class="gallery__grid" id="galleryGrid">
+          <figure class="g-item g-item--1 reveal" data-title="اللّٰه" data-desc="نام مقدس خداوند، نقش بسته بر کاشی‌کاری مسجد."><span>اللّٰه</span></figure>
+          <figure class="g-item g-item--2 reveal" data-title="محمّد ﷺ" data-desc="نام پیامبر اکرم، در خط ثلث."><span>محمّد ﷺ</span></figure>
+          <figure class="g-item g-item--3 reveal" data-title="علی (ع)" data-desc="نام امیرالمؤمنین، نماد عدالت و شجاعت."><span>علی (ع)</span></figure>
+          <figure class="g-item g-item--4 reveal" data-title="قرآن" data-desc="کلام وحی، نور هدایت بشریت."><span>قرآن</span></figure>
+          <figure class="g-item g-item--5 reveal" data-title="مسجد" data-desc="خانه‌ی خدا، محل عبادت و آرامش."><span>مسجد</span></figure>
+          <figure class="g-item g-item--6 reveal" data-title="نور" data-desc="نور هدایت، استعاره‌ای از معرفت الهی."><span>نور</span></figure>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════ حمایت مالی ═══════════ -->
+    <!-- ═══════════ حمایت و اشتراک‌گذاری (تمام فرانت‌اند) ═══════════ -->
     <section class="section donate" id="donate">
-      <div class="container donate__inner">
-        <div class="donate__text reveal">
+      <div class="container">
+        <div class="section__head reveal">
           <span class="eyebrow">همراهی</span>
           <h2>در گسترش نور سهیم شوید</h2>
-          <p>
-            هر کمک کوچک شما، چراغی است که مسیر معرفت را برای دیگری روشن می‌کند.
-            حمایت شما صرف تولید محتوا، برگزاری رویدادها و پشتیبانی از خانواده‌های نیازمند می‌شود.
-          </p>
-          <div class="donate__progress">
-            <div class="donate__progress-head">
-              <span>کمپین «مهر رمضان»</span>
-              <strong>۶۲٪</strong>
+          <p>با حمایت مالی یا بازنشر محتوا، چراغی برای دیگری روشن کنید.</p>
+        </div>
+
+        <div class="support-grid">
+          <!-- کارت حمایت مالی -->
+          <div class="support-card reveal">
+            <h3>💳 حمایت مالی</h3>
+            <p>مبلغ مورد نظر خود را به شماره کارت زیر واریز کنید:</p>
+            <div class="card-info">
+              <span class="card-info__label">شماره کارت (بانک نمونه)</span>
+              <strong class="card-info__num" id="cardNum">6037-9911-2345-6789</strong>
+              <button class="btn btn--small btn--gold" id="copyCard">📋 کپی شماره کارت</button>
             </div>
-            <div class="bar"><i style="width:62%"></i></div>
-            <small>۶۲۰٬۰۰۰٬۰۰۰ ریال از ۱٬۰۰۰٬۰۰۰٬۰۰۰ ریال</small>
+            <small class="support-card__note">پس از واریز، لطفاً از طریق ایمیل موجود در فوتر اطلاع دهید.</small>
+          </div>
+
+          <!-- کارت اشتراک‌گذاری -->
+          <div class="support-card reveal">
+            <h3>🔗 اشتراک‌گذاری</h3>
+            <p>لینک سایت را با دوستان و آشنایان به اشتراک بگذارید:</p>
+            <div class="share-buttons">
+              <button class="share-btn" id="shareNative">📤 اشتراک‌گذاری</button>
+              <button class="share-btn" id="shareCopy">📋 کپی لینک</button>
+              <a class="share-btn" id="shareWA" target="_blank" rel="noopener">💬 واتساپ</a>
+              <a class="share-btn" id="shareTG" target="_blank" rel="noopener">✈ تلگرام</a>
+            </div>
+            <small class="support-card__note">هر بازنشر، چراغی برای دیگری روشن می‌کند. 🌿</small>
           </div>
         </div>
-
-        <form class="donate__form reveal" onsubmit="event.preventDefault(); alert('از همراهی شما سپاسگزاریم 🌿');">
-          <h3>مبلغ کمک</h3>
-          <div class="amounts">
-            <label><input type="radio" name="amount" value="500000" /><span>۵۰۰٬۰۰۰ ریال</span></label>
-            <label><input type="radio" name="amount" value="1000000" checked /><span>۱٬۰۰۰٬۰۰۰ ریال</span></label>
-            <label><input type="radio" name="amount" value="2000000" /><span>۲٬۰۰۰٬۰۰۰ ریال</span></label>
-          </div>
-          <label class="field">
-            <span>نام و نام خانوادگی</span>
-            <input type="text" placeholder="مثلاً: علی محمدی" required />
-          </label>
-          <label class="field">
-            <span>شماره تماس</span>
-            <input type="tel" placeholder="۰۹۱۲..." required />
-          </label>
-          <button class="btn btn--gold btn--block" type="submit">پرداخت و حمایت</button>
-          <p class="donate__note">درگاه پرداخت نمونه است؛ برای اتصال واقعی به وب‌سرویس نیاز دارید.</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- ═══════════ خبرنامه ═══════════ -->
-    <section class="section newsletter" id="contact">
-      <div class="container newsletter__inner reveal">
-        <div>
-          <h2>با ما در جریان باشید</h2>
-          <p>آیه، حدیث و مقالات تازه را در ایمیل خود دریافت کنید.</p>
-        </div>
-        <form class="newsletter__form" onsubmit="event.preventDefault(); this.reset(); this.querySelector('.newsletter__msg').textContent='ثبت شد، سپاسگزاریم 🌿';">
-          <input type="email" placeholder="ایمیل شما" required />
-          <button class="btn btn--primary" type="submit">عضویت</button>
-          <span class="newsletter__msg"></span>
-        </form>
       </div>
     </section>
 
@@ -357,7 +322,7 @@
           <li><a href="#pillars">ارکان اسلام</a></li>
           <li><a href="#gallery">گالری</a></li>
           <li><a href="#donate">حمایت مالی</a></li>
-          <li><a href="#contact">خبرنامه</a></li>
+          <li><a href="#donate">اشتراک‌گذاری</a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -378,6 +343,15 @@
   </footer>
 
   <button class="to-top" id="toTop" aria-label="بازگشت به بالا">↑</button>
+
+  <!-- ═══════════ مودال (برای مقالات و گالری) ═══════════ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="document">
+      <button class="modal__close" aria-label="بستن" data-close>×</button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
