@@ -1,4 +1,12 @@
 /* ========== تنظیمات پایه ========== */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/assets/fonts/VazirMatn/fonts/variable/Vazirmatn[wght].ttf') format('woff2 supports variations'),
+       url('/assets/fonts/VazirMatn/fonts/variable/Vazirmatn[wght].ttf') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 * {
     margin: 0;
     padding: 0;
