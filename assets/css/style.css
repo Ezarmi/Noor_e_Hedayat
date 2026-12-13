@@ -64,11 +64,13 @@ body {
     font-size: 1.5rem;
     color: #ffd700;
     margin-bottom: 2px;
+    width: 100px;
 }
 
 .logo-text p {
     font-size: 0.8rem;
     opacity: 0.8;
+    width: 150px;
 }
 
 .main-nav {
@@ -718,4 +720,8 @@ body {
         padding: 8px 18px;
         font-size: 0.85rem;
     }
+}
+
+.logo{
+    width: 40px;
 }
