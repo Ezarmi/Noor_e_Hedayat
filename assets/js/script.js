@@ -124,13 +124,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const grid = document.getElementById('destinationsGrid');
     
     const destinationPhotos = {
-        mashhad: 'https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Reza_shrine.jpg?width=1200',
-        qom: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatima_Masumeh_Shrine,_Qom,_Iran.jpg?width=1200',
-        shiraz: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shah_Cheragh_Shrine%28hamidimehr%29_Shiraz.jpg?width=1200',
-        karbala: 'https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Husayn_Shrine_%28karbala%29.jpg?width=1200',
-        najaf: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Imam_Ali_Najaf_August_2023.jpg?width=1200',
-        kadhimayn: 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Kadhimiya_Mosque,_Kadhmain_Shrine.jpg?width=1200',
-        samarra: 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Askari_Mosque_2013.jpg?width=1200'
+        mashhad: 'assets/images/Imam_Reza_shrine.jpg?width=1200',
+        qom: 'assets/images/Fatima_Masumeh_Shrine,_Qom,_Iran.jpg?width=1200',
+        shiraz: 'assets/images/Shah_Cheragh_Shrinez.jpg?width=1200',
+        karbala: 'assets/images/Imam_Husayn_Shrine.jpg?width=1200',
+        najaf: 'assets/images/Shrine_of_Imam_Ali_Najaf.jpg?width=1200',
+        kadhimayn: 'assets/images/Al-Kadhimiya_Shrine.jpg?width=1200',
+        samarra: 'assets/images/Al-Askari?width=1200'
     };
     function renderDestinations(filter = 'all') {
         if (!grid) return;
@@ -350,17 +350,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* =========================================
-       ۹. 🎵 پخش صوتی
+       ۹. پخش صوتی
        ========================================= */
 
 
     const AUDIO_SOURCES = {
-        duaFaraj: 'assets/audio/Faraj.mp3',        // مثال: 'audio/dua-faraj.mp3'
-        ziyaratAshura: 'assets/audio/Ashora.mp3',   // مثال: 'audio/ziyarat-ashura.mp3'
+        duaFaraj: 'assets/audio/Faraj.mp3',        //
+        ziyaratAshura: 'assets/audio/Ashora.mp3',   //
         duaKumayl: 'assets/audio/komeyl.mp3',
-        hadithKisa: 'assets/audio/kasa.mp3',
-        // فایل نمونه . و رایگان (سوره حمد - از CDN اسلامی‌نتورک)
-        quranSample: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3'
+        hadithKisa: 'assets/audio/kasa.mp3'
     };
 
     // ==== متن‌های آماده TTS ====
