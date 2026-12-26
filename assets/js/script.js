@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
        ۶. رندر کارت‌ها
        ========================================= */
     const grid = document.getElementById('destinationsGrid');
-    // تصاویر واقعی از Wikimedia Commons؛ مشخصات و مجوزها در IMAGE-CREDITS.md آمده است.
+    
     const destinationPhotos = {
         mashhad: 'https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Reza_shrine.jpg?width=1200',
         qom: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatima_Masumeh_Shrine,_Qom,_Iran.jpg?width=1200',
