@@ -46,14 +46,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     /* =========================================
-       ۴. پیام روز
+       ۴. حدیث روز
        ========================================= */
     const messages = [
-        '«زیارت، دیدار با محبوب است؛ پس با دل پاک و نیت خالص به سوی او بشتاب.»',
+        '«امام علی علیه السلام: سخن چون داروست، اندکش سود می بخشد و بسیارش کشنده اسـت.»',
         '«هر که به زیارت مؤمنی رود، گویا به زیارت من رفته است.» — امام صادق (ع)',
         '«قبر من در طوس است؛ هر که مرا با معرفت زیارت کند، من نیز او را زیارت خواهم کرد.» — امام رضا (ع)',
-        '«زیارت امام حسین (ع) را کوچک مشمارید؛ همانا شفاعت او شامل حال زائرانش می‌شود.»',
-        '«کربلا، کرب و بلاست؛ سرزمین عشق و آزادگی.»',
+        '«سول الله «ص»:  بهترين وساطت اين اسـت كه ميان دو نفر در امر ازدواج واسطه شوى.»',
+        '«امام حسین علیه السلام:: هرکس گره اي از مشکلات مؤمنی باز کند و مشکلش را برطرف نماید خداوند متعال مشکلات دنیا و آخرت وی را اصلاح می‌نماید.»',
         '«نجف، شهر علم و معرفت؛ دروازه علم امیرالمؤمنین (ع).»'
     ];
     let msgIndex = 0;
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', function () {
         let fallbackDone = false;
         stopAllAudio();
         activeAudioButton = button;
-        setButtonPlaying(button, '⏳ در حال بارگذاری...');
+        setButtonPlaying(button, 'در حال بارگذاری...');
 
         audioPlayer.src = url;
         audioPlayer.load();
@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', function () {
             promise.then(() => {
                 isPlayingAudio = true;
                 setButtonPlaying(button, 'توقف پخش');
-                showToast('در حال پخش فایل صوتی...');
+                showToast('در حال پخش');
             }).catch(err => {
                 console.warn('URL playback failed:', err);
                 doFallback();
@@ -476,7 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
         utterance.onstart = () => {
             isPlayingAudio = true;
             setButtonPlaying(button, 'توقف پخش');
-            showToast('در حال پخش صوتی...');
+            showToast('در حال پخش');
         };
         utterance.onend = () => {
             isPlayingAudio = false;
