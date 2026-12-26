@@ -188,8 +188,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function openDestinationModal(dest) {
         const body = `
-            <p><strong>📍 موقعیت:</strong> ${dest.city}</p>
-            <p><strong>🏷️ عنوان:</strong> ${dest.tag}</p>
+            <p><strong>موقعیت:</strong> ${dest.city}</p>
+            <p><strong>عنوان:</strong> ${dest.tag}</p>
             <hr style="margin:12px 0;border:none;border-top:1px solid #eee;">
             <h4 style="color:#1a4a2e;margin-bottom:8px;">📜 تاریخچه</h4>
             <p>${dest.history}</p>
@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('copyPrayerBtn')?.addEventListener('click', function () {
         const text = prayerContentEl.textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => showToast('متن با موفقیت کپی شد ✅'))
+            navigator.clipboard.writeText(text).then(() => showToast('متن با موفقیت کپی شد'))
                 .catch(() => fallbackCopy(text));
         } else { fallbackCopy(text); }
     });
@@ -344,8 +344,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const ta = document.createElement('textarea');
         ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); showToast('متن با موفقیت کپی شد ✅'); }
-        catch (e) { showToast('خطا در کپی متن ❌'); }
+        try { document.execCommand('copy'); showToast('متن با موفقیت کپی شد'); }
+        catch (e) { showToast('خطا در کپی متن'); }
         document.body.removeChild(ta);
     }
 
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 resetButton(button);
                 activeAudioButton = null;
-                showToast('❌ فایل صوتی در دسترس نیست');
+                showToast('فایل صوتی در دسترس نیست');
             }
         };
 
@@ -428,8 +428,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (promise !== undefined) {
             promise.then(() => {
                 isPlayingAudio = true;
-                setButtonPlaying(button, '⏸️ توقف پخش');
-                showToast('🔊 در حال پخش فایل صوتی...');
+                setButtonPlaying(button, 'توقف پخش');
+                showToast('در حال پخش فایل صوتی...');
             }).catch(err => {
                 console.warn('URL playback failed:', err);
                 doFallback();
@@ -454,12 +454,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!('speechSynthesis' in window)) {
             resetButton(button);
             activeAudioButton = null;
-            showToast('❌ مرورگر شما از Web Speech API پشتیبانی نمی‌کند.');
+            showToast('مرورگر شما از Web Speech API پشتیبانی نمی‌کند.');
             return;
         }
         stopAllAudio();
         activeAudioButton = button;
-        setButtonPlaying(button, '⏳ در حال آماده‌سازی...');
+        setButtonPlaying(button, 'در حال آماده‌سازی...');
 
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = lang;
@@ -475,8 +475,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         utterance.onstart = () => {
             isPlayingAudio = true;
-            setButtonPlaying(button, '⏸️ توقف پخش');
-            showToast('🔊 در حال پخش صوتی...');
+            setButtonPlaying(button, 'توقف پخش');
+            showToast('در حال پخش صوتی...');
         };
         utterance.onend = () => {
             isPlayingAudio = false;
@@ -488,7 +488,7 @@ document.addEventListener('DOMContentLoaded', function () {
             isPlayingAudio = false;
             resetButton(button);
             activeAudioButton = null;
-            showToast('❌ خطا در پخش صوتی');
+            showToast('خطا در پخش صوتی');
         };
 
         window.speechSynthesis.speak(utterance);
@@ -501,7 +501,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // اگر همین دکمه در حال پخش است، توقف کن
         if (activeAudioButton === button && isPlayingAudio) {
             stopAllAudio();
-            showToast('⏹️ پخش متوقف شد');
+            showToast('پخش متوقف شد');
             return;
         }
 
@@ -510,7 +510,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else if (text) {
             playWithTTS(text, lang, button);
         } else {
-            showToast('❌ محتوای صوتی در دسترس نیست');
+            showToast('محتوای صوتی در دسترس نیست');
         }
     }
 
@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 lang: prayer.lang || 'ar-SA'
             });
         } else {
-            showToast('❌ متنی برای پخش وجود ندارد');
+            showToast('متنی برای پخش وجود ندارد');
         }
     });
 
