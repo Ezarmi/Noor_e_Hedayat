@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
 (ادامه زیارت عاشورا)
 
 منبع: کامل الزیارات، شیخ طوسی، مصباح المتهجد`,
-            audioUrl: null,  // ← مسیر MP3 خود را اینجا قرار دهید (مثلاً 'audio/ziyarat-ashura.mp3')
+            audioUrl: 'assets/audio/Ashora.mp3',
             ttsText: 'السلام عليك يا أبا عبد الله السلام عليك يا ابن رسول الله السلام عليك يا خيرة الله وابن خيرته',
             lang: 'ar-SA'
         },
@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
 (فرازهایی از دعای کمیل)
 
 منبع: مصباح المتهجد، شیخ طوسی`,
-            audioUrl: null,
+            audioUrl: 'assets/audio/komeyl.mp3',
             ttsText: 'اللهم إني أسألك برحمتك التي وسعت كل شيء اللهم اغفر لي الذنوب التي تنزل النقم',
             lang: 'ar-SA'
         },
@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
 فَجَلَسُوا جَمِيعاً تَحْتَ الْكِسَاءِ...
 
 منبع: بحارالأنوار، علامه مجلسی`,
-            audioUrl: null,
+            audioUrl: 'assets/audio/kasa.mp3',
             ttsText: 'عن جابر بن عبد الله الأنصاري قال سمعت فاطمة الزهراء عليها السلام قالت دخل علي أبي رسول الله صلى الله عليه وآله',
             lang: 'ar-SA'
         }
