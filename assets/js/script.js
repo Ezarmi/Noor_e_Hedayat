@@ -122,6 +122,16 @@ document.addEventListener('DOMContentLoaded', function () {
        ۶. رندر کارت‌ها
        ========================================= */
     const grid = document.getElementById('destinationsGrid');
+    // تصاویر واقعی از Wikimedia Commons؛ مشخصات و مجوزها در IMAGE-CREDITS.md آمده است.
+    const destinationPhotos = {
+        mashhad: 'https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Reza_shrine.jpg?width=1200',
+        qom: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fatima_Masumeh_Shrine,_Qom,_Iran.jpg?width=1200',
+        shiraz: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shah_Cheragh_Shrine%28hamidimehr%29_Shiraz.jpg?width=1200',
+        karbala: 'https://commons.wikimedia.org/wiki/Special:FilePath/Imam_Husayn_Shrine_%28karbala%29.jpg?width=1200',
+        najaf: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shrine_of_Imam_Ali_Najaf_August_2023.jpg?width=1200',
+        kadhimayn: 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Kadhimiya_Mosque,_Kadhmain_Shrine.jpg?width=1200',
+        samarra: 'https://commons.wikimedia.org/wiki/Special:FilePath/Al-Askari_Mosque_2013.jpg?width=1200'
+    };
     function renderDestinations(filter = 'all') {
         if (!grid) return;
         grid.innerHTML = '';
@@ -130,6 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const card = document.createElement('div');
             card.className = 'dest-card';
             card.innerHTML = `
+                <div class="dest-card-image"><img src="${destinationPhotos[dest.id] || ''}" alt="نمای واقعی ${dest.name} در ${dest.city}" loading="lazy" decoding="async"></div>
                 <div class="dest-card-header">
                     <h3>${dest.name}</h3>
                     <span class="city">${dest.city}</span>
