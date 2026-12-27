@@ -128,9 +128,9 @@ document.addEventListener('DOMContentLoaded', function () {
         qom: 'assets/images/Fatima_Masumeh_Shrine,_Qom,_Iran.jpg?width=1200',
         shiraz: 'assets/images/Shah_Cheragh_Shrinez.jpg?width=1200',
         karbala: 'assets/images/Imam_Husayn_Shrine.jpg?width=1200',
-        najaf: 'assets/images/Shrine_of_Imam_Ali_Najaf.jpg?width=1200',
+        najaf: 'assets/images/Shrine_of_Imam_Ali.jpg?width=1200',
         kadhimayn: 'assets/images/Al-Kadhimiya_Shrine.jpg?width=1200',
-        samarra: 'assets/images/Al-Askari?width=1200'
+        samarra: 'assets/images/Al-Askari.jpg?width=1200'
     };
     function renderDestinations(filter = 'all') {
         if (!grid) return;
